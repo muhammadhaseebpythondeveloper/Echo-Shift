@@ -1,0 +1,17 @@
+*{box-sizing:border-box;margin:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{height:100%;overflow:hidden;background:#070418;color:#e8f6ff;font:16px system-ui,sans-serif;touch-action:none}
+canvas{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:contain}
+#ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 16px;overflow:auto;background:#070418d9;text-align:center;z-index:2;touch-action:pan-y}
+#ui::before,#ui::after{content:"";margin:auto}
+#ui:empty{display:none}
+h1{font-size:clamp(30px,8vw,60px);letter-spacing:.14em;color:#5ff;animation:split 3s ease-in-out infinite alternate}
+@keyframes split{from{text-shadow:4px 0 #f0f9,-2px 0 #0ff}to{text-shadow:-4px 0 #a4f,0 0 26px #0ff}}
+@media(prefers-reduced-motion:reduce){h1{animation:none}}
+button{font:700 15px system-ui,sans-serif;color:#fff;background:#1a1040cc;border:1px solid #6cf;border-radius:10px;padding:10px 20px;min-width:52px;box-shadow:0 0 10px #63f8;cursor:pointer}
+#ui button{width:min(280px,100%);flex:none}
+button:disabled{opacity:.35}
+#pad{position:fixed;left:0;right:0;bottom:0;display:none;justify-content:space-between;padding:8px 8px max(8px,env(safe-area-inset-bottom));z-index:1}
+#pad button{height:58px;margin:2px;padding:0 8px;touch-action:none}
+#pause{position:fixed;top:max(8px,env(safe-area-inset-top));right:8px;z-index:1}
+@media(pointer:coarse){#pad{display:flex}canvas{height:calc(100% - 76px - env(safe-area-inset-bottom))}}
+@media(pointer:coarse) and (orientation:portrait){body::after{content:"Turn your phone sideways for a bigger view";position:fixed;top:64px;width:100%;text-align:center;font-size:13px}}
